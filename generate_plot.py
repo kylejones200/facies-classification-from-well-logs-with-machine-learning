@@ -9,6 +9,21 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from datetime import datetime
+import yaml
+
+
+from pathlib import Path
+
+
+def load_config(config_path=None):
+    """Load configuration from YAML file."""
+    if config_path is None:
+        config_path = Path(__file__).parent / 'config.yaml'
+    if not config_path.exists():
+        return {}
+    with open(config_path) as _f:
+        import yaml as _yaml
+        return _yaml.safe_load(_f) or {}
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO, format='%(message)s')
@@ -28,7 +43,7 @@ plt.rcParams['axes.grid'] = False
 logger.info("Generating facies classification plot...")
 logger.info(f"Timestamp: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 
-np.random.seed(42)
+np.random.seed(config.get('data', {}).get('seed', 42))
 n_samples = 2000
 
 # Generate synthetic facies data
@@ -78,7 +93,7 @@ df = pd.concat(data_list, ignore_index=True)
 df = df.sample(frac=1, random_state=42).reset_index(drop=True)
 
 # Create figure
-fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+fig, axes = plt.subplots(2, 2, figsize=tuple(config.get('output', {}).get('figsize', [14, 10])))
 
 # GR vs RHOB
 ax1 = axes[0, 0]
