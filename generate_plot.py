@@ -47,7 +47,7 @@ sand_data = pd.DataFrame({
     'RT': np.random.lognormal(1.5, 0.8, int(n_samples * 0.35)).clip(5, 500),
     'FACIES': 'Sand'
 })
-data_list.append(sand_data)
+pd.concat([data_list, sand_data])
 
 # Shaly Sand
 shaly_sand_data = pd.DataFrame({
@@ -57,7 +57,7 @@ shaly_sand_data = pd.DataFrame({
     'RT': np.random.lognormal(0.8, 0.7, int(n_samples * 0.25)).clip(2, 100),
     'FACIES': 'Shaly_Sand'
 })
-data_list.append(shaly_sand_data)
+pd.concat([data_list, shaly_sand_data])
 
 # Shale
 shale_data = pd.DataFrame({
@@ -67,7 +67,7 @@ shale_data = pd.DataFrame({
     'RT': np.random.lognormal(0.2, 0.5, int(n_samples * 0.25)).clip(0.5, 10),
     'FACIES': 'Shale'
 })
-data_list.append(shale_data)
+pd.concat([data_list, shale_data])
 
 # Siltstone
 silt_data = pd.DataFrame({
@@ -77,7 +77,7 @@ silt_data = pd.DataFrame({
     'RT': np.random.lognormal(1.0, 0.7, int(n_samples * 0.15)).clip(3, 80),
     'FACIES': 'Siltstone'
 })
-data_list.append(silt_data)
+pd.concat([data_list, silt_data])
 
 df = pd.concat(data_list, ignore_index=True)
 df = df.sample(frac=1, random_state=42).reset_index(drop=True)
