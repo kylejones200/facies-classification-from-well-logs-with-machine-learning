@@ -1,0 +1,11 @@
+[project]
+name = "facies-classification-from-well-logs-with"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "lasio>=0.32",
+    "numpy>=2.4.4",
+    "pandas>=3.0.3",
+    "scikit-learn>=1.8.0",
+    "welly>=0.5.2",
+]
