@@ -33,7 +33,7 @@ logging.basicConfig(level=logging.INFO, format='%(message)s')
 logger.info("Generating facies classification plot...")
 logger.info(f"Timestamp: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 
-np.random.seed(config.get('data', {}).get('seed', 42))
+np.random.seed(42)
 n_samples = 2000
 
 # Generate synthetic facies data
