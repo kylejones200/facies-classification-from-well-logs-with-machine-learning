@@ -1,28 +1,40 @@
-# Python bytecode
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
-# Secrets 
-.env
-.env.*
-!.env.example
-.env.local
-credentials.json
-secrets.json
-service-account*.json
-*.pem
-*.key
-# Python / packaging
 .venv/
 venv/
 *.egg-info/
 dist/
 build/
+
+# Secrets
+.env
+.env.*
+!.env.example
+credentials.json
+secrets.json
+*.pem
+*.key
+
+# Generated outputs (see outputs/README.md)
+outputs/figures/
+outputs/models/
+outputs/predictions/
+*.pkl
+
+# Legacy paths (pre-restructure)
+images/
+models/
+
 # Jupyter
 .ipynb_checkpoints/
-# Node (if used)
-node_modules/
+notebooks/.ipynb_checkpoints/
+
 # OS / editors
 .DS_Store
 .idea/
 .vscode/
+
+# Node
+node_modules/

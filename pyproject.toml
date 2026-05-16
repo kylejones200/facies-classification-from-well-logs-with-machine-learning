@@ -1,11 +1,50 @@
 [project]
 name = "facies-classification-from-well-logs-with"
 version = "0.1.0"
+description = "Facies classification from well logs with machine learning"
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "lasio>=0.32",
+    "matplotlib>=3.10.0",
     "numpy>=2.4.4",
     "pandas>=3.0.3",
+    "pyyaml>=6.0.0",
     "scikit-learn>=1.8.0",
+    "setuptools>=75.0.0",
     "welly>=0.5.2",
 ]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.9.0",
+]
+
+[project.scripts]
+facies-train = "facies_clf.train:main"
+facies-predict = "facies_clf.predict:main"
+facies-plot = "facies_clf.plots:main"
+facies-well-logs = "facies_clf.well_logs:main"
+facies-fetch-data = "facies_clf.seg_data:fetch_cli"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/facies_clf"]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = ["*.ipynb", ".ipynb_checkpoints", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

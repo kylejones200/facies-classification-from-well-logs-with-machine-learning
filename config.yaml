@@ -1,11 +1,56 @@
 data:
+  source: seg
   seed: 42
+  n_samples: 2000
+  demo_well: SHRIMPLIN
+  las_glob: "*.las"
+  las_file: "1050383876.las"
+  training_csv: data/seg/training_data.csv
+  rild_column: RILD
+  gamma_step: 0.1
+  seg:
+    data_dir: data/seg
+    github_repo: https://github.com/seg/2016-ml-contest/tree/master
+    github_base: https://raw.githubusercontent.com/seg/2016-ml-contest/master
+    optional_files:
+    - blind_stuart_crawford_core_facies.csv
+    predictions_file: validation_predictions.csv
+    plot_wells:
+    - STUART
+    - CRAWFORD
 model:
   alpha: 0.6
+  joblib_model: facies_classifier.pkl
+  label_column: Facies
+  features:
+  - GR
+  - ILD_log10
+  - DeltaPHI
+  - PHIND
+  - PE
+  - NM_M
+  - RELPOS
+  n_estimators: 200
+  max_depth: 15
+  split_strategy: well_holdout
+  test_wells:
+  - SHRIMPLIN
+  - LUKE G U
+  test_well_fraction: 0.25
+  test_size: 0.2
+  qc_x: PHIND
+  qc_y: PE
 output:
-  figures_dir: images
+  root: outputs
+  figures_dir: figures
+  models_dir: models
+  predictions_dir: predictions
   figure_format: png
   figure_dpi: 300
+  plot_stem: facies_classification
   figsize:
   - 14
   - 10
+  compare_facies_figsize:
+  - 9
+  - 12
