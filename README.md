@@ -73,6 +73,10 @@ uv run ruff format src tests
 
 `notebooks/well_log_las_file_analysis.ipynb` is legacy. Use the `facies_clf` package and CLI commands above.
 
+## Disclaimer
+
+Educational/demo code only. Not financial, safety, or engineering advice. Use at your own risk. Verify results independently before any production or operational use.
+
 ## License
 
 MIT — see [LICENSE](LICENSE). SEG contest data: [contest repository license](https://github.com/seg/2016-ml-contest).
