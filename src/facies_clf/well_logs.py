@@ -40,7 +40,6 @@ def _normalize_las_dataframe(df: pd.DataFrame) -> pd.DataFrame:
 def main(config_path: Path | None = None) -> None:
     config = load_config(config_path)
     data = section(config, "data")
-
     seed = data.get("seed")
     if seed is not None:
         np.random.seed(seed)
@@ -49,7 +48,6 @@ def main(config_path: Path | None = None) -> None:
     las_file = data.get("las_file", "1050383876.las")
     rild_column = data.get("rild_column", "RILD")
     gamma_step = data.get("gamma_step", 0.1)
-
     if data.get("source") == "seg":
         ensure_seg_data(config)
         demo_well = data.get("demo_well", "SHRIMPLIN")
@@ -77,7 +75,6 @@ def main(config_path: Path | None = None) -> None:
 
     print(f"Loaded {len(df)} rows, columns: {list(df.columns)}")
     print(df.describe())
-
     overview = save_log_overview(df, config)
     if overview:
         print(f"Saved figure: {overview}")

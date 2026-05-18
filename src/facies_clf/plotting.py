@@ -24,16 +24,12 @@ def compare_facies_plot(
     """Plot well logs beside facies strips for comparison."""
     output = section(config, "output")
     figsize = tuple(output.get("compare_facies_figsize", [9, 12]))
-
     logs = logs.sort_values(by="Depth")
     cmap_facies = mcolors.ListedColormap(facies_colors[0 : len(facies_colors)], name="indexed")
-
     ztop = logs.Depth.min()
     zbot = logs.Depth.max()
-
     cluster1 = np.repeat(np.expand_dims(logs["Facies"].values, 1), 100, 1)
     cluster2 = np.repeat(np.expand_dims(logs[compadre].values, 1), 100, 1)
-
     _, ax = plt.subplots(nrows=1, ncols=7, figsize=figsize)
     ax[0].plot(logs.GR, logs.Depth, "-g")
     ax[1].plot(logs.ILD_log10, logs.Depth, "-")
@@ -44,7 +40,6 @@ def compare_facies_plot(
     im2 = ax[6].imshow(
         cluster2, interpolation="none", aspect="auto", cmap=cmap_facies, vmin=1, vmax=9
     )
-
     divider = make_axes_locatable(ax[6])
     cax = divider.append_axes("right", size="20%", pad=0.05)
     cbar = plt.colorbar(im2, cax=cax)
@@ -53,7 +48,6 @@ def compare_facies_plot(
     )
     cbar.set_ticks(range(0, 1))
     cbar.set_ticklabels("")
-
     for i in range(len(ax) - 2):
         ax[i].set_ylim(ztop, zbot)
         ax[i].invert_yaxis()
@@ -72,7 +66,6 @@ def compare_facies_plot(
     ax[4].set_xlim(logs.PE.min(), logs.PE.max())
     ax[5].set_xlabel("Facies")
     ax[6].set_xlabel(compadre)
-
     ax[1].set_yticklabels([])
     ax[2].set_yticklabels([])
     ax[3].set_yticklabels([])
@@ -80,7 +73,6 @@ def compare_facies_plot(
     ax[5].set_yticklabels([])
     ax[5].set_xticklabels([])
     ax[6].set_xticklabels([])
-
     if save:
         save_path = figure_output_path(config, figure_stem)
         plt.savefig(
@@ -102,7 +94,6 @@ def save_log_overview(df: pd.DataFrame, config: dict[str, Any]) -> Path | None:
     output = section(config, "output")
     figsize = tuple(output.get("figsize", [14, 10]))
     save_path = figure_output_path(config, "well_log_overview")
-
     depth = df["Depth"] if "Depth" in df.columns else df.index
     fig, ax = plt.subplots(figsize=figsize)
     ax.plot(df["GR"], depth, color="green", linewidth=0.8)

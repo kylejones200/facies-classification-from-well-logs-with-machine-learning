@@ -53,7 +53,6 @@ def _split_train_test(
     data_cfg = section(config, "data")
     seed = data_cfg.get("seed", 42)
     features = model_cfg.get("features", DEFAULT_FEATURES)
-
     if model_cfg.get("split_strategy", "well_holdout") == "well_holdout":
         test_wells = model_cfg.get("test_wells", ["CRAWFORD", "STUART"])
         train_df, test_df = train_test_split_by_well(df, test_wells)
@@ -85,7 +84,6 @@ def train_and_evaluate(config_path: Path | None = None) -> Path:
     data_cfg = section(config, "data")
     model_cfg = section(config, "model")
     output_cfg = section(config, "output")
-
     if data_cfg.get("source", "seg") == "seg":
         ensure_seg_data(config)
 
@@ -93,14 +91,11 @@ def train_and_evaluate(config_path: Path | None = None) -> Path:
     features = model_cfg.get("features", DEFAULT_FEATURES)
     df = load_training_frame(config)
     label_column = _resolve_label_column(df, config)
-
     X_train, X_test, y_train, y_test = _split_train_test(df, config, label_column)
-
     le = LabelEncoder()
     le.fit(df[label_column].astype(int) if label_column == "Facies" else df[label_column])
     y_train_enc = le.transform(y_train)
     y_test_enc = le.transform(y_test)
-
     clf = RandomForestClassifier(
         n_estimators=model_cfg.get("n_estimators", 200),
         max_depth=model_cfg.get("max_depth", 15),
@@ -108,7 +103,6 @@ def train_and_evaluate(config_path: Path | None = None) -> Path:
     )
     clf.fit(X_train, y_train_enc)
     preds = clf.predict(X_test)
-
     class_names = [str(c) for c in le.classes_]
     if data_cfg.get("source") == "seg":
         names = facies_name_map(config)
@@ -128,7 +122,6 @@ def train_and_evaluate(config_path: Path | None = None) -> Path:
     }
     joblib.dump(artifact, model_path)
     logger.info("Saved model: %s", model_path)
-
     dpi = output_cfg.get("figure_dpi", 300)
     _save_confusion_matrix(y_test_enc, preds, class_names, config, dpi)
     _save_qc_crossplot(df, label_column, le, config, model_cfg.get("alpha", 0.4))

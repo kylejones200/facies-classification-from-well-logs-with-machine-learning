@@ -37,26 +37,21 @@ def load_artifact(config: dict) -> dict:
 def predict_validation(config_path: Path | None = None) -> pd.DataFrame:
     config = load_config(config_path)
     ensure_seg_data(config)
-
     artifact = load_artifact(config)
     clf = artifact["model"]
     features = artifact["features"]
-
     df = load_validation_data(config)
     X = df[features].dropna()
     preds = clf.predict(X)
-
     out = df.loc[X.index].copy()
     out["Predicted_Facies"] = preds
     names = artifact.get("facies_names") or facies_name_map(config)
     out["Predicted_Label"] = out["Predicted_Facies"].map(lambda f: names.get(int(f), str(f)))
-
     seg_cfg = section(section(config, "data"), "seg")
     filename = seg_cfg.get("predictions_file", "validation_predictions.csv")
     pred_path = predictions_output_path(config, filename)
     out.to_csv(pred_path, index=False)
     logger.info("Wrote %s rows to %s", len(out), pred_path)
-
     for well in seg_cfg.get("plot_wells", ["STUART", "CRAWFORD"]):
         if well in out[WELL_COLUMN].values:
             _plot_predicted_well(out, well, config)

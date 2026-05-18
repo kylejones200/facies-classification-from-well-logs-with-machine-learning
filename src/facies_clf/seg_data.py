@@ -96,7 +96,6 @@ def fetch_seg_csvs(config: dict, force: bool = False) -> Path:
     data_dir.mkdir(parents=True, exist_ok=True)
     seg_cfg = section(section(config, "data"), "seg")
     base = seg_cfg.get("github_base", GITHUB_BASE).rstrip("/")
-
     for local_name, remote_name in SEG_FILES.items():
         dest = data_dir / local_name
         if dest.exists() and not force:
@@ -113,7 +112,6 @@ def fetch_seg_csvs(config: dict, force: bool = False) -> Path:
 def try_import_from_vault(config: dict) -> bool:
     """
     Copy CSV exports from a local vault checkout if present.
-
     Torch7 .t7 files in the vault are not read here; use GitHub CSVs or export
     CSV from the contest repo. This only picks up pre-exported CSV paths.
     """
@@ -199,7 +197,6 @@ def fetch_optional_seg_files(config: dict, force: bool = False) -> None:
 def load_core_facies_labels(config: dict) -> pd.DataFrame | None:
     """
     Core-derived facies for STUART & CRAWFORD (contest scoring reference).
-
     See blind_stuart_crawford_core_facies.csv in the official repo.
     """
     path = seg_data_dir(config) / "blind_stuart_crawford_core_facies.csv"
