@@ -2,6 +2,12 @@
 
 Companion code for [`article.md`](article.md). Trains on the official **[SEG 2016 ML contest](https://github.com/seg/2016-ml-contest/tree/master)** dataset and predicts lithology on blind wells.
 
+## Business context
+
+Facies classification is one of the most routine tasks in petrophysics: given a set of well log curves, assign each depth interval to a lithology category. Sandstone, shale, carbonate, or something more specific to the play. Done by hand, it is slow, inconsistent between interpreters, and impossible to scale across hundreds of wells.
+
+A classifier trained on log curves can replicate what a petrophysicist does, and generalize it across a basin.
+
 ## Project layout
 
 ```
