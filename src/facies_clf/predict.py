@@ -27,6 +27,18 @@ from facies_clf.seg_data import (
 logger = logging.getLogger(__name__)
 
 
+def decode_facies_ids(preds, label_encoder):
+    """Map model output back to contest facies IDs.
+
+    Training fits a LabelEncoder, so ``predict`` returns 0–8. The core CSV
+    ``LithCode`` column uses the original IDs 1–9. Scoring the encoded indexes
+    against that column is the old error (about 12% accuracy).
+    """
+    if label_encoder is None:
+        return preds
+    return label_encoder.inverse_transform(preds)
+
+
 def load_artifact(config: dict) -> dict:
     path = model_output_path(config)
     if not path.exists():
@@ -42,7 +54,7 @@ def predict_validation(config_path: Path | None = None) -> pd.DataFrame:
     features = artifact["features"]
     df = load_validation_data(config)
     X = df[features].dropna()
-    preds = clf.predict(X)
+    preds = decode_facies_ids(clf.predict(X), artifact.get("label_encoder"))
     out = df.loc[X.index].copy()
     out["Predicted_Facies"] = preds
     names = artifact.get("facies_names") or facies_name_map(config)
@@ -97,7 +109,11 @@ def _score_against_core_facies(predictions: pd.DataFrame, config: dict) -> None:
     logger.info(
         "\n%s",
         classification_report(
-            y_true, y_pred, labels=sorted(y_true.unique()), target_names=target_names
+            y_true,
+            y_pred,
+            labels=sorted(y_true.unique()),
+            target_names=target_names,
+            zero_division=0,
         ),
     )
 
