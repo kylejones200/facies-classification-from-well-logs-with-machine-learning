@@ -43,3 +43,7 @@ node_modules/
 .AppleDouble
 # Backup files (may contain secrets)
 *.bak
+
+# SEG 2016 contest data: not openly licensed, downloaded on first run (see data/seg/README.md)
+data/seg/*.csv
+!data/seg/facies_labels.csv

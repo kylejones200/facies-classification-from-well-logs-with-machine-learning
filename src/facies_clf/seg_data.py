@@ -155,9 +155,7 @@ def ensure_seg_data(config: dict, force_download: bool = False) -> Path:
         return seg_data_dir(config)
 
     try_import_from_vault(config)
-    training = seg_data_dir(config) / "training_data.csv"
-    if not training.exists() or force_download:
-        fetch_seg_csvs(config, force=force_download)
+    fetch_seg_csvs(config, force=force_download)  # downloads only files that are missing
     seg_cfg = section(data_cfg, "seg")
     if seg_cfg.get("optional_files"):
         fetch_optional_seg_files(config, force=force_download)

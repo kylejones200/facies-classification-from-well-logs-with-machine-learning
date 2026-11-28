@@ -12,7 +12,7 @@ A classifier trained on log curves can replicate what a petrophysicist does, and
 
 ```
 ├── config.yaml          # paths, model hyperparameters, output dirs
-├── data/seg/            # SEG contest CSVs (committed)
+├── data/seg/            # SEG contest CSVs (downloaded on first run)
 ├── src/facies_clf/      # Python package
 ├── scripts/             # small maintenance utilities
 ├── tests/

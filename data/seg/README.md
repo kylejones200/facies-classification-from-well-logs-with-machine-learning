@@ -2,11 +2,7 @@
 
 Canonical source: **[seg/2016-ml-contest](https://github.com/seg/2016-ml-contest/tree/master)** (Kansas University / SEG TLE machine learning contest, October 2016).
 
-This project copies the official root-level CSVs into `data/seg/` via:
-
-```bash
-uv run python scripts/fetch_seg_data.py
-```
+The contest data is not openly licensed: the contest repo asks users to treat it as proprietary, for contest use only. This repo does not redistribute it. The first run of training, prediction or the tests downloads the official CSVs into `data/seg/` (git-ignored); `facies-fetch-data` does the same on demand. `facies_labels.csv` is the only bundled file.
 
 ## Official files we use
 
